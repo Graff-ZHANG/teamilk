@@ -1,0 +1,13 @@
+<view class="page">
+  <view class="card">
+    <input placeholder="搜索奶茶店" value="{{keyword}}" bindinput="onKeywordInput" />
+    <button class="button-primary" bindtap="onSearch">搜索</button>
+  </view>
+
+  <view wx:for="{{shops}}" wx:key="id" class="card" bindtap="goShop" data-id="{{item.id}}">
+    <view class="title">{{item.name}}</view>
+    <view class="text-muted">均分：{{item.avgRating.toFixed(1)}} · 评价数：{{item.reviewCount}}</view>
+  </view>
+
+  <view wx:if="{{shops.length === 0 && !loading}}" class="text-muted">暂无店铺</view>
+</view>
