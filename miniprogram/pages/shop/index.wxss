@@ -1,0 +1,18 @@
+.page {
+  padding: 24rpx;
+}
+
+.title {
+  font-weight: 600;
+  margin-bottom: 8rpx;
+}
+
+.sort-tabs {
+  display: flex;
+  gap: 16rpx;
+  margin-bottom: 16rpx;
+}
+
+.sort-tabs button {
+  flex: 1;
+}

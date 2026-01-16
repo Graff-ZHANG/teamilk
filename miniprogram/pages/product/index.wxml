@@ -1,0 +1,39 @@
+<view class="page">
+  <view class="card" wx:if="{{product}}">
+    <view class="title">{{product.name}}</view>
+    <view class="text-muted">{{product.description}}</view>
+    <view class="text-muted">综合评分：{{product.bayesRating.toFixed(2)}} · 评价数：{{product.ratingCount}}</view>
+  </view>
+
+  <view class="card">
+    <view class="title">我的评价</view>
+    <view class="rating-row">
+      <button bindtap="decreaseRating">-0.5</button>
+      <text class="rating-value">{{(ratingX2 / 2).toFixed(1)}}</text>
+      <button bindtap="increaseRating">+0.5</button>
+    </view>
+    <textarea placeholder="写下你的评价（10-200字）" value="{{content}}" bindinput="onContentInput" maxlength="200" />
+    <button class="button-primary" bindtap="submitReview">{{myReview ? '更新评价' : '提交评价'}}</button>
+  </view>
+
+  <view class="sort-tabs">
+    <button class="{{sort === 'time' ? 'button-primary' : ''}}" data-sort="time" bindtap="switchSort">时间排序</button>
+    <button class="{{sort === 'hot' ? 'button-primary' : ''}}" data-sort="hot" bindtap="switchSort">热度排序</button>
+  </view>
+
+  <view wx:for="{{reviews}}" wx:key="id" class="card">
+    <view class="review-header">
+      <image class="avatar" src="{{item.user.avatarUrl}}" mode="aspectFill" />
+      <view>
+        <view class="title">{{item.user.nickname}}</view>
+        <view class="text-muted">评分：{{(item.ratingX2 / 2).toFixed(1)}} · {{item.createdAt.slice(0, 10)}}</view>
+      </view>
+    </view>
+    <view class="review-content">{{item.content}}</view>
+    <button class="like-btn" data-id="{{item.id}}" bindtap="toggleLike">
+      {{likedReviewIds[item.id] ? '取消点赞' : '点赞'}} · {{item.likeCount}}
+    </button>
+  </view>
+
+  <view wx:if="{{reviews.length === 0 && !loading}}" class="text-muted">暂无评价</view>
+</view>

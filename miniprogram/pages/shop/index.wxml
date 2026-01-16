@@ -1,0 +1,18 @@
+<view class="page">
+  <view class="card" wx:if="{{shop}}">
+    <view class="title">{{shop.name}}</view>
+    <view class="text-muted">均分：{{shop.avgRating.toFixed(1)}} · 评价数：{{shop.reviewCount}}</view>
+  </view>
+
+  <view class="sort-tabs">
+    <button class="{{sort === 'rating' ? 'button-primary' : ''}}" data-sort="rating" bindtap="switchSort">评分排序</button>
+    <button class="{{sort === 'hot' ? 'button-primary' : ''}}" data-sort="hot" bindtap="switchSort">热度排序</button>
+  </view>
+
+  <view wx:for="{{products}}" wx:key="id" class="card" bindtap="goProduct" data-id="{{item.id}}">
+    <view class="title">{{item.name}}</view>
+    <view class="text-muted">贝叶斯评分：{{item.bayesRating.toFixed(2)}} · 评价数：{{item.ratingCount}}</view>
+  </view>
+
+  <view wx:if="{{products.length === 0 && !loading}}" class="text-muted">暂无单品</view>
+</view>

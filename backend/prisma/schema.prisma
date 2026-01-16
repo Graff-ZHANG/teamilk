@@ -1,0 +1,84 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  openid    String   @unique
+  nickname  String
+  avatarUrl String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  reviews     Review[]
+  reviewLikes ReviewLike[]
+}
+
+model Shop {
+  id          Int      @id @default(autoincrement())
+  name        String
+  avgRating   Float    @default(0)
+  reviewCount Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  products Product[]
+}
+
+model Product {
+  id           Int      @id @default(autoincrement())
+  shopId       Int
+  name         String
+  imageUrl     String
+  description  String
+  avgRatingRaw Float    @default(0)
+  ratingCount  Int      @default(0)
+  bayesRating  Float    @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  shop    Shop    @relation(fields: [shopId], references: [id])
+  reviews Review[]
+
+  @@index([shopId, bayesRating(sort: Desc)])
+  @@index([shopId, ratingCount(sort: Desc)])
+}
+
+model Review {
+  id            Int      @id @default(autoincrement())
+  userId        Int
+  productId     Int
+  ratingX2      Int
+  content       String
+  wouldBuyAgain Boolean?
+  sweetness     Int?
+  ice           Int?
+  likeCount     Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  user     User    @relation(fields: [userId], references: [id])
+  product  Product @relation(fields: [productId], references: [id])
+  likes    ReviewLike[]
+
+  @@unique([userId, productId])
+  @@index([productId, createdAt(sort: Desc)])
+  @@index([productId, likeCount(sort: Desc), createdAt(sort: Desc)])
+}
+
+model ReviewLike {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  reviewId  Int
+  createdAt DateTime @default(now())
+
+  user   User   @relation(fields: [userId], references: [id])
+  review Review @relation(fields: [reviewId], references: [id])
+
+  @@unique([userId, reviewId])
+}
